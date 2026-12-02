@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Nova — Smart Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">N</div>
+        <div><h1>Nova</h1><p>SMART CALCULATOR</p></div>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☼</button>
+    </header>
+
+    <section class="calculator">
+      <div class="display-area">
+        <div class="display-meta"><span>STANDARD</span><span id="status">Ready</span></div>
+        <div id="expression" class="expression" aria-live="polite"></div>
+        <input id="display" class="display" type="text" value="0" readonly aria-label="Calculator display">
+        <div class="display-tools">
+          <button id="copyBtn" class="tool-btn">▢ Copy result</button>
+          <span id="copiedMsg" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="quick-tools">
+        <button data-action="percent">%</button>
+        <button data-action="sqrt">√</button>
+        <button data-action="square">x²</button>
+        <button data-action="sign">±</button>
+      </div>
+
+      <div class="keypad" id="keypad">
+        <button class="key utility danger" data-action="clear">AC</button>
+        <button class="key utility" data-action="delete">DEL</button>
+        <button class="key operator" data-value="(">(</button>
+        <button class="key operator" data-value=")">)</button>
+
+        <button class="key" data-value="7">7</button>
+        <button class="key" data-value="8">8</button>
+        <button class="key" data-value="9">9</button>
+        <button class="key operator" data-value="÷">÷</button>
+
+        <button class="key" data-value="4">4</button>
+        <button class="key" data-value="5">5</button>
+        <button class="key" data-value="6">6</button>
+        <button class="key operator" data-value="×">×</button>
+
+        <button class="key" data-value="1">1</button>
+        <button class="key" data-value="2">2</button>
+        <button class="key" data-value="3">3</button>
+        <button class="key operator" data-value="−">−</button>
+
+        <button class="key utility" data-action="history">↺</button>
+        <button class="key" data-value="0">0</button>
+        <button class="key" data-value=".">.</button>
+        <button class="key operator" data-value="+">+</button>
+
+        <button class="key equal" data-action="equals">=</button>
+      </div>
+      <p class="hint">Tip: You can also use your keyboard</p>
+    </section>
+
+    <section class="history-panel">
+      <div class="history-heading">
+        <div><h2>Recent calculations</h2><p>Your latest answers</p></div>
+        <button id="clearHistory" class="text-btn">Clear</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="empty-history">Your calculations will appear here.</p>
+      </div>
+    </section>
+    <footer>Nova Calculator <span>•</span> Simple, smart & useful</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
